@@ -42,8 +42,8 @@ export const skills = [
   {
     group: "Machine Learning & Deep Learning",
     items: [
-      "PyTorch", "TensorFlow", "Keras", "scikit-learn", "Neural Networks (MLP, CNN)",
-      "Transfer Learning (ResNet18)", "Computer Vision", "Regression", "Classification",
+      "PyTorch", "TensorFlow", "Keras", "scikit-learn", "OpenCV", "Neural Networks (MLP, CNN)",
+      "Transfer Learning (ResNet18, MobileNetV2)", "Computer Vision", "Regression", "Classification",
       "Data Preprocessing", "Model Evaluation", "Google Colab",
     ],
   },
@@ -61,7 +61,7 @@ export const skills = [
   {
     group: "Backend & Data",
     items: [
-      "FastAPI", "Node.js", "Express.js", "REST APIs", "GraphQL (basics)","PostgreSQL",
+      "FastAPI", "Flask", "Node.js", "Express.js", "REST APIs", "GraphQL (basics)","PostgreSQL",
       "Supabase", "MongoDB", "Prisma ORM",
     ],
   },
@@ -83,11 +83,30 @@ export const skills = [
 
 export const mlProjects = [
   {
-    title: "Real-Time Facial Emotion Detection",
-    stack: ["PyTorch", "FastAPI", "Next.js"],
+    title: "Expression Detector",
+    stack: ["PyTorch", "OpenCV", "FastAPI", "Next.js"],
     summary:
-      "Trained an emotion classification model in Google Colab, served it through a FastAPI inference backend, and built a Next.js frontend that classifies live webcam frames in real time.",
-    highlights: ["Model training", "Inference API", "Live webcam UI"],
+      "Real-time facial expression recognition in the browser. A ResNet18 fine-tuned on FER-2013 with transfer learning classifies 7 expressions. The FastAPI backend detects every face with an OpenCV Haar cascade, crops and preprocesses each one exactly as in training, and classifies them in one batch. The Next.js frontend draws labelled boxes and probability bars on a live webcam feed or an uploaded photo.",
+    highlights: [
+      "ResNet18 · FER-2013",
+      "Multi-face batch inference",
+      "Live webcam & photo upload",
+      "Images never stored",
+    ],
+    repo: "https://github.com/SameerFeroz663/expression-detector",
+  },
+  {
+    title: "Flower Classifier",
+    stack: ["TensorFlow", "Keras", "Flask", "Next.js"],
+    summary:
+      "Image classifier that recognises 5 flower species: daisy, dandelion, roses, sunflowers and tulips. A MobileNetV2 base with a custom classification head was trained in Google Colab using transfer learning and data augmentation. A Flask API serves the model with validated uploads and confidence thresholds, and a Next.js frontend offers drag-and-drop upload with ranked probabilities.",
+    highlights: [
+      "MobileNetV2 transfer learning",
+      "Data augmentation",
+      "Confidence thresholding",
+      "Drag-and-drop UI",
+    ],
+    repo: "https://github.com/SameerFeroz663/Flower-Classifier",
   },
   {
     title: "Image Classification with Deep Learning",
