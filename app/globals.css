@@ -1,155 +1,74 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --fg: #1c1b19;
+  --muted: #5c5a55;
+  --subtle: #9a978f;
+  --line: #e8e6e1;
+  --accent: #1f6b57;
+  --accent-soft: #e6f0ec;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111110;
+    --surface: #181816;
+    --fg: #f2f1ee;
+    --muted: #b0ada6;
+    --subtle: #75726c;
+    --line: #2a2926;
+    --accent: #6cc4a8;
+    --accent-soft: #1a2a25;
+  }
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-heading);
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading), var(--font-geist-sans), Arial, sans-serif;
+body {
+  background: var(--bg);
+  color: var(--fg);
 }
 
-/* ─── Hero entrance animation ─── */
-@keyframes heroFadeUp {
-  from { opacity: 0; transform: translateY(22px); }
-  to   { opacity: 1; transform: translateY(0);    }
+::selection {
+  background: var(--accent);
+  color: var(--bg);
 }
 
-.hero-animate {
-  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-/* ─── Animated gradient text (Feroz / accent words) ─── */
-@keyframes gradientFlow {
-  0%   { background-position: 0%   center; }
-  100% { background-position: 200% center; }
+/* Gentle entrance for the hero */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-.gradient-text-animated {
-  background: linear-gradient(90deg, #a78bfa, #7c3aed, #c084fc, #e879f9, #a78bfa);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: gradientFlow 4s linear infinite;
+.rise {
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* ─── Avatar ring pulse ─── */
-@keyframes ringPulse {
-  0%   { box-shadow: 0 0 0 0   rgba(124, 58, 237, 0.45); }
-  70%  { box-shadow: 0 0 0 14px rgba(124, 58, 237, 0);   }
-  100% { box-shadow: 0 0 0 0   rgba(124, 58, 237, 0);   }
-}
-
-.avatar-pulse {
-  animation: ringPulse 2.8s ease-out infinite;
-}
-
-/* ─── Hero background slow shift ─── */
-@keyframes heroBgShift {
-  0%, 100% { background-position: 0%   50%; }
-  50%       { background-position: 100% 50%; }
-}
-
-.hero-bg-animated {
-  background: linear-gradient(-45deg, #1a1a2e, #1e1b38, #12122a, #1a1a2e);
-  background-size: 400% 400%;
-  animation: heroBgShift 10s ease infinite;
-}
-
-/* ─── Scroll-reveal (used in About and other sections) ─── */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal-left {
-  opacity: 0;
-  transform: translateX(-32px);
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.05s,
-              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
-}
-
-.reveal-right {
-  opacity: 0;
-  transform: translateX(32px);
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
-              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
-}
-
-.reveal.in-view,
-.reveal-left.in-view,
-.reveal-right.in-view {
-  opacity: 1;
-  transform: translate(0, 0);
-}
-
-/* ─── Skill icons ─── */
-.skill-icon {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  color: #555;
-}
-
-/* ─── Section label buttons (kept for Skills heading) ─── */
-.section-btn {
-  display: inline-block;
-  border: 2px solid #333;
-  padding: 8px 32px;
-  letter-spacing: 3px;
-  font-size: 13px;
-  font-weight: 600;
-  text-transform: uppercase;
-  color: #333;
-  font-family: var(--font-heading), Arial, sans-serif;
-}
-
-/* ─── Stat number gradient ─── */
-.stat-number {
-  background: linear-gradient(135deg, #ffffff, #c4b5fd);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ─── Respect reduced motion ─── */
 @media (prefers-reduced-motion: reduce) {
-  .hero-animate,
-  .gradient-text-animated,
-  .avatar-pulse,
-  .hero-bg-animated {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .reveal,
-  .reveal-left,
-  .reveal-right {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
+  html { scroll-behavior: auto; }
+  .rise { animation: none; }
 }
