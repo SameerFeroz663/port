@@ -2,12 +2,59 @@ import { FaGithub } from "react-icons/fa";
 import { FiArrowUpRight } from "react-icons/fi";
 import Section, { SectionTitle } from "./Section";
 import Reveal from "./Reveal";
-import { clientProjects, mlProjects, profile } from "../data";
+import { clientProjects, currentProject, mlProjects, profile } from "../data";
 
 export default function Portfolio() {
   return (
     <Section id="projects" index="04" label="Projects">
       <SectionTitle>Selected work</SectionTitle>
+
+      {/* In progress */}
+      <Reveal>
+        <h3 className="mb-6 font-mono text-xs uppercase tracking-widest text-subtle">
+          In progress
+        </h3>
+      </Reveal>
+      <Reveal className="mb-20">
+        <article
+          id="staywell"
+          className="relative scroll-mt-24 overflow-hidden rounded-2xl border border-warn/30 bg-surface p-6 shadow-soft sm:p-8"
+        >
+          <span
+            aria-hidden
+            className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-warn opacity-[0.08] blur-3xl"
+          />
+          <div className="relative flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+            <div>
+              <div className="flex flex-wrap items-center gap-3">
+                <h4 className="font-serif text-[1.75rem] leading-snug tracking-[-0.01em] sm:text-[2rem]">
+                  {currentProject.title}
+                </h4>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-warn/40 bg-warn-soft px-2.5 py-0.5 font-mono text-[11px] text-warn">
+                  <span className="h-1.5 w-1.5 rounded-full bg-warn" />
+                  {currentProject.status}
+                </span>
+              </div>
+              <p className="mt-1 text-sm text-subtle">{currentProject.category}</p>
+            </div>
+            <p className="shrink-0 font-mono text-xs text-subtle sm:max-w-[16rem] sm:pt-3 sm:text-right">
+              {currentProject.stack.join(" · ")}
+            </p>
+          </div>
+
+          <p className="relative mt-5 max-w-2xl text-[15px] leading-relaxed text-muted">
+            {currentProject.summary}
+          </p>
+
+          <ul className="relative mt-5 flex flex-wrap gap-2">
+            {currentProject.highlights.map((h) => (
+              <li key={h} className="rounded-full bg-accent-soft px-3 py-1 text-xs">
+                {h}
+              </li>
+            ))}
+          </ul>
+        </article>
+      </Reveal>
 
       {/* Machine learning */}
       <Reveal className="mb-6 flex items-baseline justify-between gap-4">

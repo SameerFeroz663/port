@@ -9,6 +9,8 @@
   --line: #e8e6e1;
   --accent: #1f6b57;
   --accent-soft: #e6f0ec;
+  --warn: #b7791f;
+  --warn-soft: #fbf3e4;
   --shadow: 0 18px 40px -24px rgba(28, 27, 25, 0.22);
 }
 
@@ -22,6 +24,8 @@
     --line: #2a2926;
     --accent: #6cc4a8;
     --accent-soft: #1a2a25;
+    --warn: #e0a957;
+    --warn-soft: #2a2217;
     --shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.7);
   }
 }
@@ -35,6 +39,8 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
   --shadow-soft: var(--shadow);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -110,6 +116,31 @@ body {
   animation: drift 18s ease-in-out infinite;
 }
 
+.hero-glow--alt {
+  opacity: 0.08;
+  animation-duration: 24s;
+  animation-direction: reverse;
+}
+
+/* ─── Hero "now building" card ─── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+.float-slow   { animation: float 7s ease-in-out infinite; }
+.float-slower { animation: float 9s ease-in-out 1.2s infinite; }
+
+@keyframes bar-grow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+.bar-grow {
+  transform-origin: bottom;
+  animation: bar-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* ─── Scroll reveal (only hides content when JS is running) ─── */
 .js .reveal {
   opacity: 0;
@@ -127,7 +158,7 @@ body {
 /* ─── Reduced motion ─── */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rise, .draw-underline, .hero-glow { animation: none; }
+  .rise, .draw-underline, .hero-glow, .float-slow, .float-slower, .bar-grow { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }

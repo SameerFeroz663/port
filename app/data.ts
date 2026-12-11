@@ -81,6 +81,23 @@ export const skills = [
   },
 ];
 
+export const currentProject = {
+  title: "StayWell",
+  status: "In progress",
+  category: "Family wellness & early-warning app",
+  stack: ["React Native", "Expo", "TypeScript", "Supabase", "Python ML"],
+  summary:
+    "An Android app for families whose elderly parents live alone. A hub in the parent's home runs ML models on ambient sensor activity, with no cameras and no recordings. It learns the parent's daily routine and flags changes, falls and panic presses. The family app shows a plain-language daily status, explains why a day looks unusual and sends urgent alerts first. It also adapts to Ramadan, travel and guests staying over.",
+  highlights: [
+    "Routine-change detection",
+    "Fall & panic alerts",
+    "Push routing by urgency",
+    "Supabase RLS & realtime",
+    "Hub simulator for model data",
+    "No cameras, no recordings",
+  ],
+};
+
 export const mlProjects = [
   {
     title: "Expression Detector",
