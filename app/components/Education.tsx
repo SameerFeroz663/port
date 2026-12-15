@@ -9,7 +9,7 @@ export default function Education() {
       <div className="grid gap-10 sm:grid-cols-2">
         <Reveal>
           <div className="rounded-2xl border border-line bg-surface p-6">
-            <p className="font-mono text-xs text-subtle">Sep 2023 — Oct 2026</p>
+            <p className="font-mono text-xs text-subtle">Sep 2023 — Nov 2026</p>
             <h3 className="mt-3 text-lg font-medium">Diploma in Software Engineering</h3>
             <p className="mt-1 text-muted">Aptech Computer Education</p>
           </div>

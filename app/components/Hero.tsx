@@ -9,7 +9,7 @@ const socials = [
 ];
 
 const facts = [
-  ["Experience", "2+ years"],
+  ["Experience", "3 years"],
   ["Currently", "Teksyo"],
   ["Focus", "LLMs & Vision"],
   ["Based in", profile.location],

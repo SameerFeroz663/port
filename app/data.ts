@@ -106,6 +106,7 @@ export const mlProjects = [
       "Real-time facial expression recognition in the browser. A ResNet18 fine-tuned on FER-2013 with transfer learning classifies 7 expressions. The FastAPI backend detects every face with an OpenCV Haar cascade, crops and preprocesses each one exactly as in training, and classifies them in one batch. The Next.js frontend draws labelled boxes and probability bars on a live webcam feed or an uploaded photo.",
     highlights: [
       "ResNet18 · FER-2013",
+      "~70% test accuracy on FER-2013",
       "Multi-face batch inference",
       "Live webcam & photo upload",
       "Images never stored",
@@ -134,7 +135,7 @@ export const mlProjects = [
   },
   {
     title: "Supervised Learning Model Comparison",
-    stack: ["Python", "scikit-learn"],
+    stack: ["Python", "scikit-learn", "pandas", "NumPy"],
     summary:
       "Implemented and evaluated three regression and three classification algorithms end to end, covering preprocessing, training and a side-by-side performance comparison.",
     highlights: ["3 regression models", "3 classification models", "Evaluation"],
